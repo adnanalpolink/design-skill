@@ -1,0 +1,9 @@
+{
+  "name": "orbital",
+  "version": "0.3.1",
+  "private": true,
+  "description": "Satellite tasking and imagery delivery for ground teams",
+  "scripts": {
+    "dev": "python -m http.server 4173"
+  }
+}

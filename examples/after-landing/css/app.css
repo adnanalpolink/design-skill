@@ -1,0 +1,514 @@
+/* orbital — application styles.
+ * Every colour, size and space below comes from tokens.css. There are no raw
+ * colour literals in this file; the previous version had 17 of them while the
+ * token file it shipped alongside was referenced almost nowhere. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--text-body);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { color: var(--text); margin: 0; }
+p { margin: 0; }
+
+/* ---------- focus -------------------------------------------------------
+ * The previous stylesheet removed the outline from every interactive element
+ * and never replaced it. A ring is not optional, so this is the replacement:
+ * --focus is 4.88:1 on --page, --focus-on-field is 9.46:1 on --field, both
+ * well past the 3:1 a focus ring needs against what sits behind it. */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+.hero :focus-visible { outline-color: var(--focus-on-field); }
+
+.skip {
+  position: absolute;
+  left: var(--sp-4);
+  top: calc(var(--sp-4) * -6);
+  z-index: 10;
+  background: var(--page);
+  color: var(--text);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: transform 160ms ease-out;
+}
+.skip:focus { transform: translateY(calc(var(--sp-4) * 6)); }
+
+/* ---------- shared ------------------------------------------------------ */
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 var(--sp-6);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-4);
+}
+.hero .eyebrow { color: var(--brand-on-field); }
+
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.ar { text-align: right; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- nav --------------------------------------------------------- */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  padding: var(--sp-2) var(--sp-6);
+  background: var(--field);
+}
+.nav__logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  min-height: 44px;
+  font-weight: 600;
+  font-size: var(--text-h3);
+  color: var(--text-inverse);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.nav__ver {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-on-field);
+  letter-spacing: 0;
+}
+.nav__links { display: flex; gap: var(--sp-2); list-style: none; margin: 0; padding: 0; }
+/* 44px minimum hit area. The previous nav links measured 19px tall. */
+.nav__links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--radius-sm);
+  color: var(--text-on-field);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  transition: color 140ms ease-out, background-color 140ms ease-out;
+}
+.nav__links a:hover { color: var(--text-inverse); background: var(--field-raised); }
+
+/* ---------- hero: work pattern `lead` -----------------------------------
+ * One focal object (the capture table) opposite a reading edge on the left.
+ * The field is one flat colour, not a gradient: the capture record is the
+ * subject, and a two-hue gradient behind it would be competing with it. */
+.hero {
+  background: var(--field);
+  padding: var(--sec-3) 0 var(--sec-4);
+}
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--sec-2);
+  align-items: center;
+}
+.hero h1 {
+  font-size: var(--text-h1);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--text-inverse);
+  margin-bottom: var(--sp-6);
+  max-width: 14ch;      /* ch scales with the 60px display size, not with body */
+  text-wrap: balance;
+}
+.hero__sub {
+  font-size: var(--text-lead);
+  color: var(--text-on-field);
+  max-width: 46ch;
+  margin-bottom: var(--sp-8);
+}
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
+
+/* ---------- the focal object: a real capture record --------------------- */
+.capture {
+  margin: 0;
+  background: var(--page);
+  border-radius: var(--radius);
+  /* One of exactly two raised surfaces on the page. Elevation means something
+   * here because almost nothing else has it. */
+  box-shadow: var(--raised);
+  overflow: hidden;
+}
+.capture__cap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+/* The table is allowed to scroll inside the card rather than be clipped by it. */
+.capture__scroll { overflow-x: auto; }
+.capture table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.capture th {
+  text-align: left;
+  font-weight: 500;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.capture td {
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-body);
+  white-space: nowrap;
+}
+.capture td:nth-child(2) { white-space: normal; }
+.capture tbody tr:last-child td { border-bottom: 0; }
+.capture th.ar, .capture td.ar { text-align: right; }
+.capture__note {
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- status: never colour alone ---------------------------------
+ * A pale tint against a solid dark fill. contrast.py --cvd separates these
+ * two at 0.644 under protanopia, where a stock green/red pair collapses at
+ * 0.035. Each one also carries its own word. */
+.chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: 2px var(--sp-2);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+.chip--ok     { background: var(--ok-fill);     color: var(--ok-text); }
+.chip--failed { background: var(--danger-fill); color: var(--danger-text); }
+
+/* ---------- buttons ----------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: var(--sp-3) var(--sp-6);
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 140ms ease-out, transform 140ms ease-out;
+}
+.btn--primary { background: var(--brand); color: var(--text-inverse); }
+.btn--primary:hover { background: var(--brand-hover); }
+.btn--primary:active { background: var(--brand-active); transform: translateY(1px); }
+/* The second action is visibly quieter than the first, not a mirror of it. */
+.btn--quiet {
+  background: transparent;
+  color: var(--text-inverse);
+  border-color: var(--border-strong);
+}
+.btn--quiet:hover { background: var(--field-raised); }
+.btn--sm { min-height: 36px; padding: var(--sp-2) var(--sp-3); font-size: var(--text-sm); }
+
+/* ---------- sections: paced, not stacked --------------------------------
+ * The old page put 96px on all five sections and left every heading at 20px,
+ * so nothing was the peak. Padding now steps 144 / 108 / 72 / 36 on the 36px
+ * rhythm, and the pipeline is deliberately the tallest and densest block. */
+.section { padding: var(--sec-3) 0; }
+.section--peak { padding: var(--sec-4) 0; }
+.section--quiet { padding: var(--sec-2) 0; }
+.section--tint { background: var(--surface); border-block: 1px solid var(--border); }
+.section h2 {
+  font-size: var(--text-h2);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  max-width: 26ch;
+  text-wrap: balance;
+}
+.section__lede {
+  font-size: var(--text-lead);
+  color: var(--text-muted);
+  max-width: 62ch;
+  margin-top: var(--sp-4);
+}
+.section__head { margin-bottom: var(--sec-1); }
+
+/* ---------- pipeline: work pattern `sequence` ---------------------------
+ * A single line of travel with the order visible before anything is read.
+ * Not a grid of equal steps — step 03 is the one with a queue and a failure
+ * state behind it, so it gets the room. */
+.rail { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-8); }
+.rail--h {
+  grid-template-columns: 1fr 1fr 1.7fr 1fr;
+  gap: var(--sp-8);
+  position: relative;
+}
+.rail--h::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 11px;
+  height: 1px;
+  background: var(--border);
+}
+.rail__step { position: relative; padding-top: var(--sec-1); }
+.rail__n {
+  position: absolute;
+  top: 0; left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px; height: 23px;
+  border-radius: 50%;
+  background: var(--page);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.rail__step--peak .rail__n { background: var(--brand); border-color: var(--brand); color: var(--text-inverse); }
+.rail__step h3 { font-size: var(--text-h3); line-height: 1.25; margin-bottom: var(--sp-2); }
+.rail__step p { color: var(--text-muted); max-width: 46ch; }
+.rail__step--peak h3 { font-size: var(--text-h2); letter-spacing: -0.015em; }
+.rail__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--border);
+}
+.rail__fact { display: grid; gap: var(--sp-1); }
+.rail__fact b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-num);
+  line-height: 1;
+  font-weight: 500;
+  color: var(--text);
+}
+.rail__fact span { font-size: var(--text-xs); color: var(--text-muted); }
+
+/* ---------- plans: work pattern `comparison` ----------------------------
+ * Parallel rows so differences land on the same line and can be read across,
+ * and one column deliberately broken out instead of three identical cards. */
+.plans__scroll { overflow-x: auto; }
+.plans {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 620px;
+  text-align: left;
+}
+.plans th, .plans td {
+  padding: var(--sp-4) var(--sp-6);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--text-body);
+}
+.plans thead th { border-bottom: 1px solid var(--border-strong); }
+.plans tbody th { color: var(--text-muted); width: 26%; }
+.plans__name { font-size: var(--text-h3); font-weight: 600; color: var(--text); display: block; }
+.plans__price {
+  display: block;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-h3);
+  color: var(--text);
+  margin-top: var(--sp-1);
+}
+.plans__price small { font-size: var(--text-xs); color: var(--text-muted); }
+.plans tr:last-child th, .plans tr:last-child td { border-bottom: 0; }
+
+/* The one column that breaks out. This is also the only place on the page
+ * that gets a coloured rail — the old stylesheet put one on all nine cards,
+ * where it could not signal anything. */
+.plans .is-pick {
+  background: var(--brand-subtle);
+  border-left: 3px solid var(--brand);
+  border-right: 3px solid var(--brand);
+}
+.plans thead .is-pick { border-top: 3px solid var(--brand); border-radius: var(--radius) var(--radius) 0 0; }
+.plans tr:last-child .is-pick { border-bottom: 3px solid var(--brand); border-radius: 0 0 var(--radius) var(--radius); }
+.plans__flag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-hover);
+  margin-bottom: var(--sp-2);
+}
+
+/* A marked gap, deliberately visible. These are facts the repository does not
+ * contain, and a believable invented number would be worse than this. */
+.needs {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--brand-hover);
+  background: var(--brand-subtle);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 1px var(--sp-2);
+}
+
+/* ---------- request ----------------------------------------------------- */
+.request { display: grid; gap: var(--sp-4); margin-top: var(--sec-1); max-width: 420px; }
+.field { display: grid; gap: var(--sp-2); }
+/* A visible label, always. A placeholder is not a label. */
+.field label { font-size: var(--text-sm); font-weight: 500; color: var(--text); }
+.field input {
+  min-height: 44px;
+  padding: var(--sp-3) var(--sp-4);
+  font-family: inherit;
+  font-size: var(--text-base);      /* 16px — under this, mobile Safari zooms on focus */
+  color: var(--text);
+  background: var(--page);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.field input::placeholder { color: var(--text-muted); }
+.request .btn { justify-self: start; }
+.fineprint { margin-top: var(--sp-4); font-size: var(--text-xs); color: var(--text-muted); }
+
+/* ---------- footer ------------------------------------------------------ */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: var(--sec-1) 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.footer__row { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-8); align-items: baseline; justify-content: space-between; }
+.footer nav { display: flex; gap: var(--sp-2); }
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--sp-2);
+  color: var(--text-body);
+}
+
+/* ---------- responsive --------------------------------------------------
+ * The old stylesheet had no @media rule at all, so a 390px viewport had to
+ * pan 157px sideways. Structure is added as space earns it, not removed. */
+@media (max-width: 960px) {
+  .hero__grid { grid-template-columns: 1fr; gap: var(--sec-1); }
+  .rail--h { grid-template-columns: 1fr 1fr; }
+  .rail--h::before { display: none; }
+}
+@media (max-width: 640px) {
+  .hero { padding: var(--sec-2) 0 var(--sec-3); }
+  .section { padding: var(--sec-2) 0; }
+  .section--peak { padding: var(--sec-3) 0; }
+  .rail--h { grid-template-columns: 1fr; gap: var(--sp-8); }
+  .capture table { font-size: var(--text-xs); }
+  .btn { width: 100%; }
+  .hero__actions { display: grid; grid-template-columns: 1fr; }
+}
+
+/* ======================================================================
+ * dashboard.html — same shared stylesheet. Its markup is untouched by this
+ * pass; these rules only re-point it at the new tokens so it still renders
+ * and no longer depends on the gradient token that was removed.
+ * ====================================================================== */
+.shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.side { background: var(--field); color: var(--text-on-field); padding: var(--sp-6); }
+.side a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--radius-sm);
+  color: var(--text-on-field);
+  text-decoration: none;
+  font-size: var(--text-sm);
+}
+.side a.is-active { color: var(--brand-on-field); background: var(--field-raised); }
+.side :focus-visible { outline-color: var(--focus-on-field); }
+.main { padding: var(--sp-8); background: var(--surface); }
+
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); margin-bottom: var(--sp-8); }
+/* Flat surfaces. A KPI is data, and a gradient fill on data is decoration
+ * competing with the number it sits behind. */
+.kpi { background: var(--page); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-6); }
+.kpi__label { font-size: var(--text-sm); color: var(--text-muted); }
+.kpi__value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-num);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.panel { background: var(--page); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-6); }
+.panel h2 { font-size: var(--text-h3); margin-bottom: var(--sp-4); }
+
+table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+th {
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 500;
+  padding: var(--sp-3);
+  border-bottom: 1px solid var(--border);
+}
+td { padding: var(--sp-3); border-bottom: 1px solid var(--border); color: var(--text-body); }
+td.num { text-align: right; }
+
+.icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  background: var(--page);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.status { font-family: var(--font-mono); font-size: var(--text-xs); padding: 2px var(--sp-2); border-radius: var(--radius-sm); }
+.status--ok  { background: var(--ok-fill);     color: var(--ok-text); }
+.status--bad { background: var(--danger-fill); color: var(--danger-text); }
+
+.spinner { animation: spin 1s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- reduced motion ---------------------------------------------
+ * The stylesheet previously animated with no guard at all. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

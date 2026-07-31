@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smell Report — orbital</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme: light dark;
+  --h: 42;
+  --bg:      oklch(0.985 0.004 var(--h));
+  --surface: oklch(1 0 0);
+  --raised:  oklch(0.975 0.006 var(--h));
+  --line:    oklch(0.90 0.008 var(--h));
+  --line-2:  oklch(0.82 0.010 var(--h));
+  --ink:     oklch(0.24 0.012 var(--h));
+  --ink-2:   oklch(0.50 0.012 var(--h));
+  --ink-3:   oklch(0.62 0.010 var(--h));
+  --brand:   oklch(0.55 0.145 var(--h));
+  --ok:      oklch(0.52 0.115 155);
+  --ok-bg:   oklch(0.95 0.035 155);
+  --warn:    oklch(0.55 0.130 68);
+  --warn-bg: oklch(0.95 0.055 78);
+  --bad:     oklch(0.52 0.180 26);
+  --bad-bg:  oklch(0.95 0.040 26);
+  --unk:     oklch(0.55 0.010 var(--h));
+  --unk-bg:  oklch(0.94 0.006 var(--h));
+  --mono: ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans: ui-sans-serif,-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:      oklch(0.17 0.008 var(--h));
+    --surface: oklch(0.20 0.010 var(--h));
+    --raised:  oklch(0.235 0.012 var(--h));
+    --line:    oklch(0.30 0.012 var(--h));
+    --line-2:  oklch(0.38 0.014 var(--h));
+    --ink:     oklch(0.93 0.006 var(--h));
+    --ink-2:   oklch(0.74 0.010 var(--h));
+    --ink-3:   oklch(0.62 0.010 var(--h));
+    --brand:   oklch(0.72 0.115 var(--h));
+    --ok:      oklch(0.74 0.095 155); --ok-bg:  oklch(0.28 0.045 155);
+    --warn:    oklch(0.79 0.105 78);  --warn-bg:oklch(0.30 0.050 68);
+    --bad:     oklch(0.70 0.135 26);  --bad-bg: oklch(0.30 0.060 26);
+    --unk:     oklch(0.70 0.008 var(--h)); --unk-bg: oklch(0.26 0.008 var(--h));
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:clamp(0.95rem,0.92rem+0.15vw,1.0625rem);
+  line-height:1.6; font-variant-numeric:tabular-nums;
+}
+.wrap{max-width:60rem;margin:0 auto;padding:clamp(1.25rem,4vw,3.5rem) clamp(1.1rem,4vw,2.5rem) 6rem}
+
+/* ---- header ---- */
+.head{border-top:3px solid var(--brand);padding-top:1.5rem;margin-bottom:2.75rem}
+.head--bad{border-top-color:var(--bad)}
+.head--warn{border-top-color:var(--warn)}
+.head--ok,.head--good{border-top-color:var(--ok)}
+.stamp{
+  font-family:var(--mono);font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.head h1{
+  font-size:clamp(1.75rem,1.3rem+2.2vw,2.9rem);line-height:1.05;letter-spacing:-0.025em;
+  font-weight:660;margin:0.5rem 0 0;max-width:22ch;
+}
+.scorebox{display:flex;align-items:baseline;gap:0.9rem;flex-wrap:wrap;margin-top:1.6rem}
+.score{font-family:var(--mono);display:flex;align-items:baseline;gap:0.1rem}
+.score__n{font-size:clamp(3rem,2rem+5vw,4.75rem);line-height:0.85;font-weight:600;letter-spacing:-0.04em}
+.score__d{font-size:1.15rem;color:var(--ink-3)}
+.head--bad .score__n{color:var(--bad)}
+.head--warn .score__n{color:var(--warn)}
+.head--ok .score__n,.head--good .score__n{color:var(--ok)}
+.score__label{
+  font-family:var(--mono);font-size:0.8rem;letter-spacing:0.13em;text-transform:uppercase;
+  padding:0.3rem 0.6rem;border:1px solid var(--line-2);border-radius:2px;color:var(--ink-2);
+  align-self:center;
+}
+.meter{flex:1 1 12rem;min-width:8rem;height:3px;background:var(--line);position:relative;align-self:center}
+.meter__fill{position:absolute;inset:0 auto 0 0;background:var(--brand)}
+.head--bad .meter__fill{background:var(--bad)}
+.head--warn .meter__fill{background:var(--warn)}
+.head--ok .meter__fill,.head--good .meter__fill{background:var(--ok)}
+.meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));
+  gap:0 1.75rem;margin:1.9rem 0 0;padding-top:1.1rem;border-top:1px solid var(--line);
+}
+.meta div{padding:0.45rem 0}
+.meta dt{
+  font-family:var(--mono);font-size:0.68rem;letter-spacing:0.11em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 0.15rem;
+}
+.meta dd{margin:0;font-size:0.9rem;color:var(--ink-2)}
+
+/* ---- prose ---- */
+h2{
+  font-size:1.32rem;letter-spacing:-0.012em;font-weight:640;line-height:1.25;
+  margin:3.25rem 0 0.9rem;padding-bottom:0.5rem;border-bottom:1px solid var(--line);
+}
+h3{font-size:1.05rem;font-weight:640;margin:2rem 0 0.6rem;letter-spacing:-0.008em}
+h4{font-size:0.95rem;font-weight:640;margin:1.5rem 0 0.4rem}
+p{margin:0 0 1rem;max-width:68ch}
+ul,ol{margin:0 0 1.15rem;padding-left:1.15rem;max-width:68ch}
+li{margin:0.3rem 0}
+li::marker{color:var(--ink-3)}
+a{color:var(--brand);text-underline-offset:2px}
+strong{font-weight:640;color:var(--ink)}
+code{
+  font-family:var(--mono);font-size:0.86em;background:var(--raised);
+  border:1px solid var(--line);border-radius:2px;padding:0.08em 0.34em;
+}
+.ref{font-family:var(--mono);font-size:0.86em;color:var(--ink-2);white-space:nowrap;
+  border-bottom:1px dotted var(--line-2)}
+pre{
+  background:var(--raised);border:1px solid var(--line);border-left:2px solid var(--line-2);
+  padding:0.9rem 1.1rem;overflow-x:auto;margin:0 0 1.3rem;
+}
+pre code{background:none;border:0;padding:0;font-size:0.83rem;line-height:1.55}
+blockquote{
+  margin:0 0 1.2rem;padding:0.15rem 0 0.15rem 1.1rem;border-left:2px solid var(--brand);
+  color:var(--ink-2);max-width:66ch;
+}
+.rule{border:0;border-top:1px solid var(--line);margin:2.75rem 0}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto;margin:0 0 1.6rem;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:0.885rem}
+thead th{
+  text-align:left;font-family:var(--mono);font-weight:500;font-size:0.68rem;
+  letter-spacing:0.11em;text-transform:uppercase;color:var(--ink-3);
+  padding:0.7rem 0.85rem;border-bottom:1px solid var(--line-2);white-space:nowrap;
+}
+td{padding:0.62rem 0.85rem;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--raised)}
+td:first-child{color:var(--ink);font-weight:520}
+.td--status{white-space:nowrap;width:1%}
+
+/* ---- pills ---- */
+.pill{
+  display:inline-block;font-family:var(--mono);font-size:0.7rem;letter-spacing:0.06em;
+  text-transform:uppercase;padding:0.16rem 0.46rem;border-radius:2px;border:1px solid transparent;
+  min-width:2.1rem;text-align:center;
+}
+.pill--ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.pill--good{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.pill--warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.pill--bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.pill--unk{background:var(--unk-bg);color:var(--unk);border-color:var(--line-2);border-style:dashed}
+.pill--na{background:none;color:var(--ink-3);border-color:var(--line)}
+
+/* ---- issue cards ---- */
+.issue{
+  background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--unk);
+  padding:1.15rem 1.35rem 0.5rem;margin:0 0 1.15rem;
+}
+.issue--bad{border-left-color:var(--bad)}
+.issue--warn{border-left-color:var(--warn)}
+.issue__h{display:flex;align-items:center;gap:0.7rem;margin:0 0 0.7rem;font-size:1.02rem;line-height:1.35}
+.sev{
+  font-family:var(--mono);font-size:0.7rem;letter-spacing:0.09em;padding:0.2rem 0.45rem;
+  border-radius:2px;flex:none;
+}
+.sev--bad{background:var(--bad-bg);color:var(--bad)}
+.sev--warn{background:var(--warn-bg);color:var(--warn)}
+.sev--unk{background:var(--unk-bg);color:var(--unk)}
+.issue p:last-child{margin-bottom:0.9rem}
+.issue .tw{margin-bottom:1rem}
+
+@media print{
+  body{background:#fff}
+  .issue,.tw{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head head--bad">
+<div class="head__top"><span class="stamp">smell report</span></div>
+<h1>Smell Report — orbital</h1>
+<div class="scorebox">
+<div class="score"><span class="score__n">0</span><span class="score__d">/10</span></div>
+<div class="score__label">OVERPOWERING</div>
+<div class="meter"><div class="meter__fill" style="width:0%"></div></div>
+</div>
+<dl class="meta">
+<div><dt>Target</dt><dd><span class="ref">index.html</span> (with <span class="ref">css/tokens.css</span> and <span class="ref">css/app.css</span>)</dd></div>
+<div><dt>Files read</dt><dd>6 — <span class="ref">index.html</span>, <span class="ref">css/tokens.css</span>, <span class="ref">css/app.css</span>, <span class="ref">js/app.js</span>, <span class="ref">package.json</span>, <span class="ref">dashboard.html</span></dd></div>
+<div><dt>Verified by</dt><dd>rendered in a real browser (Playwright, Chromium) against a python http.server bound to port 4183, root confirmed by sentinel fetch; computed values read back from <code>getComputedStyle</code></dd></div>
+</dl>
+</header>
+<h2>TL;DR</h2>
+<p>All ten tells are present, which is the worst possible result and is rare. The page sells "orbital", and <code><span class="ref">package.json:5</span></code> says orbital is <em>satellite tasking and imagery delivery for ground teams</em> — but nothing in <span class="ref">index.html</span> mentions satellites, tasking, imagery, ground stations, or capture. The product's own dashboard is full of real nouns (Rotterdam Port, OR-3, Area km², downlink queue) and the landing page in front of it says "Built for scale, designed for humans". This is not a page that needs a restyle; it is a page describing a different, imaginary company.</p>
+<h2>Work patterns named first</h2>
+<p>Scoring depends on this, so it comes before the table.</p>
+<div class="tw"><table>
+<thead><tr><th>Zone</th><th>Lines</th><th>Pattern</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Hero</td><td><span class="ref">index.html:22-30</span></td><td><strong>lead</strong></td><td>Fails. No focal object at all — the biggest thing on screen is a gradient.</td></tr>
+<tr><td>"Everything you need"</td><td><span class="ref">index.html:32-55</span></td><td><strong>lead</strong> support, dressed as a catalogue</td><td>Three peers, nothing ranked. Not a genuine catalogue — nobody scans three items to find one. Tell 3 scores.</td></tr>
+<tr><td>"How it works"</td><td><span class="ref">index.html:57-79</span></td><td><strong>sequence</strong></td><td>Order is the meaning, but it is rendered as an even grid, which is on the sequence pattern's forbidden list. Tell 3 scores.</td></tr>
+<tr><td>"Simple pricing"</td><td><span class="ref">index.html:81-103</span></td><td><strong>comparison</strong></td><td>No deliberate winner, no parallel rows, no shared units to read across. Tell 3 scores.</td></tr>
+<tr><td>Signup</td><td><span class="ref">index.html:105-114</span></td><td><strong>lead</strong> (single action)</td><td>The one zone whose pattern is arguably satisfied.</td></tr>
+</tbody></table></div>
+<p>No zone is a genuine <code>catalogue</code>, so the uniform-cells exemption in <code><span class="ref">ten-tells.md</span></code> does not apply anywhere on this page.</p>
+<h2>Heuristic scores</h2>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>Heuristic</th><th>Score</th><th>Key finding</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>tech gradient</td><td class="td--status"><span class="pill pill--bad">0</span></td><td><span class="ref">app.css:46</span> → <span class="ref">tokens.css:7</span>, <code>linear-gradient(135deg, #6366F1 0%, #A855F7 100%)</code> as the entire hero field; computed back from the browser as <code>linear-gradient(135deg, rgb(99,102,241) 0%, rgb(168,85,247) 100%)</code>. Second gradient on the headline word, <span class="ref">app.css:68-73</span>. Third on the dashboard KPI tiles, <span class="ref">app.css:167-168</span>.</td></tr>
+<tr><td>2</td><td>generic tech hue</td><td class="td--status"><span class="pill pill--bad">0</span></td><td><span class="ref">tokens.css:3</span>, <code>--primary: #6366F1</code> — Tailwind indigo-500, unmodified. <span class="ref">tokens.css:6</span> <code>--accent: #A855F7</code> is purple-500. Named in <code><span class="ref">ten-tells.md</span></code> as the exact literal to look for.</td></tr>
+<tr><td>3</td><td>feature tile grid</td><td class="td--status"><span class="pill pill--bad">0</span></td><td><span class="ref">index.html:37-53</span>, 61-77, 85-101. Three <code>.features</code> grids, all <code>repeat(3, 1fr)</code> (<span class="ref">app.css:113-117</span>). Measured in the browser at 1280px: <strong>six cards, every one 341x210px</strong>. Not one pixel distinguishes any card from any other.</td></tr>
+<tr><td>4</td><td>accent rail</td><td class="td--status"><span class="pill pill--bad">0</span></td><td><span class="ref">app.css:120</span>, <code>border-left: 4px solid #6366F1</code> on <code>.card</code> — measured as <code>rgb(99,102,241) 4px</code> on all nine outer cards including the three pricing cards, where a left rail on the recommended plan would have been the one place it meant something.</td></tr>
+<tr><td>5</td><td>centered stack</td><td class="td--status"><span class="pill pill--bad">0</span></td><td><span class="ref">app.css:48</span> <code>.hero { text-align: center }</code>, <span class="ref">app.css:99</span> <code>.section { text-align: center }</code>, <span class="ref">app.css:124</span> <code>.card { text-align: center }</code>. Computed <code>text-align: center</code> on all five top-level sections. Card <em>body copy</em> is centered too, which is the version of this that hurts reading. No element anywhere breaks the axis.</td></tr>
+<tr><td>6</td><td>glass and glow</td><td class="td--status"><span class="pill pill--bad">0</span></td><td><span class="ref">app.css:52-54</span>, hero badge is <code>rgba(255,255,255,0.18)</code> fill over <code>rgba(255,255,255,0.3)</code> hairline border on a coloured field. <span class="ref">app.css:95</span> <code>.btn--ghost</code> is the same recipe. <span class="ref">tokens.css:39</span> <code>--shadow: 0 10px 30px rgba(0,0,0,0.08)</code> is applied to every card and every panel, so all nine cards float at identical elevation and elevation signals nothing.</td></tr>
+<tr><td>7</td><td>keyword iconography</td><td class="td--status"><span class="pill pill--bad">0</span></td><td><span class="ref">index.html:39</span> 🚀 over "Lightning fast", <span class="ref">index.html:44</span> 🔒 over "Enterprise secure", <span class="ref">index.html:49</span> ✨ over "AI powered". Each is the literal noun of the heading directly beneath it. <span class="ref">index.html:63</span>,68,73 are 1️⃣2️⃣3️⃣ over Connect/Configure/Launch — number emoji restating a number.</td></tr>
+<tr><td>8</td><td>vague copy</td><td class="td--status"><span class="pill pill--bad">0</span></td><td><span class="ref">index.html:24</span> "The powerful platform built for modern teams"; <span class="ref">index.html:25</span> "Seamlessly integrate with your existing workflow… Built for scale, designed for humans"; <span class="ref">index.html:34</span> "Everything you need"; <span class="ref">index.html:35</span> "Powerful yet simple"; <span class="ref">index.html:41</span> "Blazing fast performance that scales". Cover test: the answer to "what does this company do" is "software". <code><span class="ref">package.json:5</span></code> says the real answer is satellite tasking and imagery delivery, and no word of that appears on the page. Also <span class="ref">index.html:108</span> "Join thousands of teams already using orbital" — a volume claim with nothing behind it.</td></tr>
+<tr><td>9</td><td>badge and emoji chrome</td><td class="td--status"><span class="pill pill--bad">0</span></td><td><span class="ref">index.html:23</span> <code>✨ Now with AI</code> — a pill badge, containing an emoji, above the headline, linked to nothing. <span class="ref">index.html:24</span> <code>&lt;span class="grad"&gt;</code> puts gradient text on exactly one word. Both live in the first viewport, where <code><span class="ref">ten-tells.md</span></code> says to weight double.</td></tr>
+<tr><td>10</td><td>flat rhythm</td><td class="td--status"><span class="pill pill--bad">0</span></td><td><span class="ref">app.css:49</span> and <span class="ref">app.css:99</span>, <code>padding: 96px</code> on the hero and on every section. Measured section heights at 1280px: <strong>516, 516, 516, 505, 351</strong> — three consecutive sections identical to the pixel. Every section heading is <code>--text-2xl</code> (<span class="ref">app.css:100</span>). No section is denser, quieter, or louder than its neighbours. There is no peak.</td></tr>
+</tbody></table></div>
+<p><strong>0/10. Ten of ten tells present.</strong></p>
+<h2>Priority issues</h2>
+<section class="issue issue--bad">
+<h3 class="issue__h"><span class="sev sev--bad">P0</span>The first viewport belongs to no product, and specifically not to this one</h3>
+<p>Six tells stack above the fold: the gradient field (1), indigo-500 (2), the centered stack (5), the frosted badge (6), the emoji-and-gradient-word chrome (9), and copy that could be pasted onto any B2B SaaS site without editing (8). <code><span class="ref">ten-tells.md</span></code> says to weight the first screen twice, and this is why. But the specific failure is sharper than genericness: the repository contains a real product with real nouns — <code><span class="ref">package.json:5</span></code> "satellite tasking and imagery delivery for ground teams", <code><span class="ref">dashboard.html:59-89</span></code> with capture IDs, targets like Rotterdam Port and Suez North Approach, satellites OR-1/OR-2/OR-3, area in km², a downlink queue, a delivered/failed status — and the landing page uses none of it. The specifics were not missing. They were three files away.</p>
+<p>This is an identity failure, not a cluster of cleanups. The fix is a new lane, not a patch.</p>
+<p><strong>Fix:</strong> <code>/design deslop</code> — start from the product nouns in <code><span class="ref">package.json</span></code> and <code><span class="ref">dashboard.html</span></code>, not from the palette.</p>
+</section>
+<section class="issue issue--warn">
+<h3 class="issue__h"><span class="sev sev--warn">P1</span>Three sections, three different jobs, one identical grid</h3>
+<p>"Everything you need" is a <code>lead</code> support zone, "How it works" is a <code>sequence</code>, and "Simple pricing" is a <code>comparison</code>. All three render as <code>repeat(3, 1fr)</code> of 341x210px cards with a 4px indigo left rail. A sequence in an even grid destroys the order it exists to convey; a comparison with no broken-out winner is a shrug. Tells 3, 4 and 10 all trace back to this one decision to stamp the same component three times.</p>
+<p><strong>Fix:</strong> <code>/design deslop</code>, then <code>/design relayout</code> if the structural work needs to go further.</p>
+</section>
+<section class="issue issue--unk">
+<h3 class="issue__h"><span class="sev sev--unk">P2</span>Decoration is applied uniformly, so none of it can signal anything</h3>
+<p>The 4px left rail is on all nine cards. The soft shadow is on all nine cards. The frosted-glass recipe is on both the badge and the ghost button. Elevation, colour and rail are three separate signalling channels, and all three are spent on wallpaper. Meanwhile the pricing section — the one place on the page where "this one is recommended" needs saying — has no signal available, because they are all already in use.</p>
+<p><strong>Fix:</strong> <code>/design deslop</code> — give each channel a job or delete it.</p>
+</section>
+<h2>Inspected, not flagged</h2>
+<ul><li><code><span class="ref">js/app.js</span></code> is not part of the smell surface; it is honest, plain code and its comment at line 1 names the real domain ("Data arrives from the tasking API").</li><li><code><span class="ref">dashboard.html</span></code> was read for product vocabulary only. It has its own tells (gradient KPI tiles at <span class="ref">app.css:167</span>, decorative colour on data) but it is not the target of this report.</li><li>The signup zone (<span class="ref">index.html:105-114</span>) is the only zone whose work pattern is roughly right: one field, one action, no competing element.</li><li><strong>Unverified:</strong> whether any of this copy was written deliberately or generated. Scoring treats it the same either way.</li></ul>
+<h2>Next</h2>
+<p><code>/design deslop</code>. Structure and substance before surface — the palette is the least of it.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>orbital — Dashboard</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div class="shell">
+  <aside class="side">
+    <div class="nav__logo" style="color:#fff; margin-bottom:24px;">orbital</div>
+    <a href="dashboard.html" class="is-active">Overview</a>
+    <a href="#">Tasking</a>
+    <a href="#">Captures</a>
+    <a href="#">Downlinks</a>
+    <a href="#">Settings</a>
+  </aside>
+
+  <main class="main">
+    <h1 style="font-size:20px; color:#111827; margin:0 0 24px;">Overview</h1>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi__label">Active tasks</div>
+        <div class="kpi__value">128</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">Captures today</div>
+        <div class="kpi__value">1043</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">Downlink queue</div>
+        <div class="kpi__value">17</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">Failed</div>
+        <div class="kpi__value">3</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Recent captures</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Capture ID</th>
+            <th>Target</th>
+            <th>Satellite</th>
+            <th>Area km²</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="rows">
+          <tr>
+            <td>CAP-4471</td>
+            <td>Rotterdam Port</td>
+            <td>OR-3</td>
+            <td class="num">1420</td>
+            <td><span class="status status--ok">Delivered</span></td>
+            <td><button class="icon-btn" title="More">···</button></td>
+          </tr>
+          <tr>
+            <td>CAP-4470</td>
+            <td>Suez North Approach</td>
+            <td>OR-1</td>
+            <td class="num">880</td>
+            <td><span class="status status--ok">Delivered</span></td>
+            <td><button class="icon-btn" title="More">···</button></td>
+          </tr>
+          <tr>
+            <td>CAP-4469</td>
+            <td>Valparaíso</td>
+            <td>OR-3</td>
+            <td class="num">96</td>
+            <td><span class="status status--bad">Failed</span></td>
+            <td><button class="icon-btn" title="More">···</button></td>
+          </tr>
+          <tr>
+            <td>CAP-4468</td>
+            <td>Gdańsk Shipyard</td>
+            <td>OR-2</td>
+            <td class="num">12040</td>
+            <td><span class="status status--ok">Delivered</span></td>
+            <td><button class="icon-btn" title="More">···</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel" style="margin-top:24px;">
+      <h2>New tasking request</h2>
+      <form onsubmit="return false;">
+        <input type="text" placeholder="Target name" style="padding:10px; font-size:14px; border:1px solid #E5E7EB; border-radius:8px; width:240px;">
+        <input type="text" placeholder="Bounding box" style="padding:10px; font-size:14px; border:1px solid #E5E7EB; border-radius:8px; width:240px;">
+        <button class="btn btn--primary btn--sm" type="submit">Submit request</button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

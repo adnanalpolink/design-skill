@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Report — orbital</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme: light dark;
+  --h: 42;
+  --bg:      oklch(0.985 0.004 var(--h));
+  --surface: oklch(1 0 0);
+  --raised:  oklch(0.975 0.006 var(--h));
+  --line:    oklch(0.90 0.008 var(--h));
+  --line-2:  oklch(0.82 0.010 var(--h));
+  --ink:     oklch(0.24 0.012 var(--h));
+  --ink-2:   oklch(0.50 0.012 var(--h));
+  --ink-3:   oklch(0.62 0.010 var(--h));
+  --brand:   oklch(0.55 0.145 var(--h));
+  --ok:      oklch(0.52 0.115 155);
+  --ok-bg:   oklch(0.95 0.035 155);
+  --warn:    oklch(0.55 0.130 68);
+  --warn-bg: oklch(0.95 0.055 78);
+  --bad:     oklch(0.52 0.180 26);
+  --bad-bg:  oklch(0.95 0.040 26);
+  --unk:     oklch(0.55 0.010 var(--h));
+  --unk-bg:  oklch(0.94 0.006 var(--h));
+  --mono: ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans: ui-sans-serif,-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:      oklch(0.17 0.008 var(--h));
+    --surface: oklch(0.20 0.010 var(--h));
+    --raised:  oklch(0.235 0.012 var(--h));
+    --line:    oklch(0.30 0.012 var(--h));
+    --line-2:  oklch(0.38 0.014 var(--h));
+    --ink:     oklch(0.93 0.006 var(--h));
+    --ink-2:   oklch(0.74 0.010 var(--h));
+    --ink-3:   oklch(0.62 0.010 var(--h));
+    --brand:   oklch(0.72 0.115 var(--h));
+    --ok:      oklch(0.74 0.095 155); --ok-bg:  oklch(0.28 0.045 155);
+    --warn:    oklch(0.79 0.105 78);  --warn-bg:oklch(0.30 0.050 68);
+    --bad:     oklch(0.70 0.135 26);  --bad-bg: oklch(0.30 0.060 26);
+    --unk:     oklch(0.70 0.008 var(--h)); --unk-bg: oklch(0.26 0.008 var(--h));
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:clamp(0.95rem,0.92rem+0.15vw,1.0625rem);
+  line-height:1.6; font-variant-numeric:tabular-nums;
+}
+.wrap{max-width:60rem;margin:0 auto;padding:clamp(1.25rem,4vw,3.5rem) clamp(1.1rem,4vw,2.5rem) 6rem}
+
+/* ---- header ---- */
+.head{border-top:3px solid var(--brand);padding-top:1.5rem;margin-bottom:2.75rem}
+.head--bad{border-top-color:var(--bad)}
+.head--warn{border-top-color:var(--warn)}
+.head--ok,.head--good{border-top-color:var(--ok)}
+.stamp{
+  font-family:var(--mono);font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.head h1{
+  font-size:clamp(1.75rem,1.3rem+2.2vw,2.9rem);line-height:1.05;letter-spacing:-0.025em;
+  font-weight:660;margin:0.5rem 0 0;max-width:22ch;
+}
+.scorebox{display:flex;align-items:baseline;gap:0.9rem;flex-wrap:wrap;margin-top:1.6rem}
+.score{font-family:var(--mono);display:flex;align-items:baseline;gap:0.1rem}
+.score__n{font-size:clamp(3rem,2rem+5vw,4.75rem);line-height:0.85;font-weight:600;letter-spacing:-0.04em}
+.score__d{font-size:1.15rem;color:var(--ink-3)}
+.head--bad .score__n{color:var(--bad)}
+.head--warn .score__n{color:var(--warn)}
+.head--ok .score__n,.head--good .score__n{color:var(--ok)}
+.score__label{
+  font-family:var(--mono);font-size:0.8rem;letter-spacing:0.13em;text-transform:uppercase;
+  padding:0.3rem 0.6rem;border:1px solid var(--line-2);border-radius:2px;color:var(--ink-2);
+  align-self:center;
+}
+.meter{flex:1 1 12rem;min-width:8rem;height:3px;background:var(--line);position:relative;align-self:center}
+.meter__fill{position:absolute;inset:0 auto 0 0;background:var(--brand)}
+.head--bad .meter__fill{background:var(--bad)}
+.head--warn .meter__fill{background:var(--warn)}
+.head--ok .meter__fill,.head--good .meter__fill{background:var(--ok)}
+.meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));
+  gap:0 1.75rem;margin:1.9rem 0 0;padding-top:1.1rem;border-top:1px solid var(--line);
+}
+.meta div{padding:0.45rem 0}
+.meta dt{
+  font-family:var(--mono);font-size:0.68rem;letter-spacing:0.11em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 0.15rem;
+}
+.meta dd{margin:0;font-size:0.9rem;color:var(--ink-2)}
+
+/* ---- prose ---- */
+h2{
+  font-size:1.32rem;letter-spacing:-0.012em;font-weight:640;line-height:1.25;
+  margin:3.25rem 0 0.9rem;padding-bottom:0.5rem;border-bottom:1px solid var(--line);
+}
+h3{font-size:1.05rem;font-weight:640;margin:2rem 0 0.6rem;letter-spacing:-0.008em}
+h4{font-size:0.95rem;font-weight:640;margin:1.5rem 0 0.4rem}
+p{margin:0 0 1rem;max-width:68ch}
+ul,ol{margin:0 0 1.15rem;padding-left:1.15rem;max-width:68ch}
+li{margin:0.3rem 0}
+li::marker{color:var(--ink-3)}
+a{color:var(--brand);text-underline-offset:2px}
+strong{font-weight:640;color:var(--ink)}
+code{
+  font-family:var(--mono);font-size:0.86em;background:var(--raised);
+  border:1px solid var(--line);border-radius:2px;padding:0.08em 0.34em;
+}
+.ref{font-family:var(--mono);font-size:0.86em;color:var(--ink-2);white-space:nowrap;
+  border-bottom:1px dotted var(--line-2)}
+pre{
+  background:var(--raised);border:1px solid var(--line);border-left:2px solid var(--line-2);
+  padding:0.9rem 1.1rem;overflow-x:auto;margin:0 0 1.3rem;
+}
+pre code{background:none;border:0;padding:0;font-size:0.83rem;line-height:1.55}
+blockquote{
+  margin:0 0 1.2rem;padding:0.15rem 0 0.15rem 1.1rem;border-left:2px solid var(--brand);
+  color:var(--ink-2);max-width:66ch;
+}
+.rule{border:0;border-top:1px solid var(--line);margin:2.75rem 0}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto;margin:0 0 1.6rem;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:0.885rem}
+thead th{
+  text-align:left;font-family:var(--mono);font-weight:500;font-size:0.68rem;
+  letter-spacing:0.11em;text-transform:uppercase;color:var(--ink-3);
+  padding:0.7rem 0.85rem;border-bottom:1px solid var(--line-2);white-space:nowrap;
+}
+td{padding:0.62rem 0.85rem;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--raised)}
+td:first-child{color:var(--ink);font-weight:520}
+.td--status{white-space:nowrap;width:1%}
+
+/* ---- pills ---- */
+.pill{
+  display:inline-block;font-family:var(--mono);font-size:0.7rem;letter-spacing:0.06em;
+  text-transform:uppercase;padding:0.16rem 0.46rem;border-radius:2px;border:1px solid transparent;
+  min-width:2.1rem;text-align:center;
+}
+.pill--ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.pill--good{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.pill--warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.pill--bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.pill--unk{background:var(--unk-bg);color:var(--unk);border-color:var(--line-2);border-style:dashed}
+.pill--na{background:none;color:var(--ink-3);border-color:var(--line)}
+
+/* ---- issue cards ---- */
+.issue{
+  background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--unk);
+  padding:1.15rem 1.35rem 0.5rem;margin:0 0 1.15rem;
+}
+.issue--bad{border-left-color:var(--bad)}
+.issue--warn{border-left-color:var(--warn)}
+.issue__h{display:flex;align-items:center;gap:0.7rem;margin:0 0 0.7rem;font-size:1.02rem;line-height:1.35}
+.sev{
+  font-family:var(--mono);font-size:0.7rem;letter-spacing:0.09em;padding:0.2rem 0.45rem;
+  border-radius:2px;flex:none;
+}
+.sev--bad{background:var(--bad-bg);color:var(--bad)}
+.sev--warn{background:var(--warn-bg);color:var(--warn)}
+.sev--unk{background:var(--unk-bg);color:var(--unk)}
+.issue p:last-child{margin-bottom:0.9rem}
+.issue .tw{margin-bottom:1rem}
+
+@media print{
+  body{background:#fff}
+  .issue,.tw{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head head--bad">
+<div class="head__top"><span class="stamp">review report</span></div>
+<h1>Review Report — orbital</h1>
+<div class="scorebox">
+<div class="score"><span class="score__n">3</span><span class="score__d">/10</span></div>
+<div class="score__label">ROUGH</div>
+<div class="meter"><div class="meter__fill" style="width:30%"></div></div>
+</div>
+<dl class="meta">
+<div><dt>Target</dt><dd><span class="ref">index.html</span> (with <span class="ref">css/tokens.css</span> and <span class="ref">css/app.css</span>)</dd></div>
+<div><dt>Files read</dt><dd>6 — <span class="ref">index.html</span>, <span class="ref">css/tokens.css</span>, <span class="ref">css/app.css</span>, <span class="ref">js/app.js</span>, <span class="ref">package.json</span>, <span class="ref">dashboard.html</span></dd></div>
+<div><dt>Verified by</dt><dd>flow driven in a real browser (Playwright, Chromium) against a python http.server bound to port 4183, root confirmed by sentinel fetch — filled the email field, clicked submit, tabbed the whole page, and read the DOM back after each step</dd></div>
+</dl>
+</header>
+<h2>TL;DR</h2>
+<p>The page is tidy and renders cleanly on a desktop, which is the only reason it is not a 2. Everything under that surface is unfinished: the primary conversion action changes nothing measurable when clicked, all eight focusable elements report <code>outline-style: none</code> when focused, and nothing on the page says what orbital does. <code><span class="ref">package.json:5</span></code> says it is satellite tasking and imagery delivery for ground teams; the page says "Built for scale, designed for humans". Character and states are the dimensions driving the number.</p>
+<h2>Register and work pattern</h2>
+<p><strong>Register: voice.</strong> This is a marketing surface where the reaction on arrival is the deliverable. Expression is allowed to lead, which makes the total absence of a point of view a bigger failure here than it would be on <code><span class="ref">dashboard.html</span></code>.</p>
+<p><strong>Work patterns:</strong> <code>lead</code> (hero), <code>lead</code> support (features), <code>sequence</code> (how it works), <code>comparison</code> (pricing), <code>lead</code> (signup). Three of the five zones render as the same even three-column grid, so three different jobs are being done by one component.</p>
+<p><strong>Primary flow reviewed:</strong> land on the page → work out what orbital is and whether it is for me → take the conversion action (hero CTA or the email form at <span class="ref">index.html:109-112</span>).</p>
+<h2>Dimensions</h2>
+<div class="tw"><table>
+<thead><tr><th>Dimension</th><th>Score</th><th>What would move it</th></tr></thead>
+<tbody>
+<tr><td>Clarity of purpose</td><td class="td--status"><span class="pill pill--bad">2</span></td><td>Name the category in the first sentence. A reader who reaches the footer still does not know this is satellite imagery. The nouns exist in <code><span class="ref">package.json:5</span></code> and <code><span class="ref">dashboard.html:59-89</span></code> and none of them appear here.</td></tr>
+<tr><td>Hierarchy</td><td class="td--status"><span class="pill pill--bad">3</span></td><td>One focal object instead of a gradient. Measured at 1280px, six feature cards are all exactly 341x210px and three sections are 516px tall to the pixel — nothing is ranked above anything. Give the strongest feature real space and demote the rest.</td></tr>
+<tr><td>Craft</td><td class="td--status"><span class="pill pill--bad">4</span></td><td>The spacing scale is consistent and the markup is clean, but <code>h2</code> and <code>h3</code> both compute to 20px (a 1.00 ratio, 1.3 is the floor) and 17 distinct hex literals are hardcoded while the token file they duplicate is referenced almost nowhere. Migrate the literals onto the tokens and separate the two heading steps.</td></tr>
+<tr><td>Character</td><td class="td--status"><span class="pill pill--ok">1</span></td><td>Any single decision that could only belong to this product. Right now the hue is Tailwind indigo-500 unmodified (<span class="ref">tokens.css:3</span>), the hero is a 135° two-hue gradient, and the icons are 🚀🔒✨. Nothing here was chosen; it was defaulted to.</td></tr>
+<tr><td>States and edges</td><td class="td--status"><span class="pill pill--ok">1</span></td><td>Give the email form a focus ring, an error message, a pending state, and a confirmation. Observed: filled <code>ops@example.com</code>, clicked submit, and <code>document.body.innerText.length</code> was 1269 before and 1269 after — the interface did not react at all.</td></tr>
+<tr><td>Accessibility</td><td class="td--status"><span class="pill pill--bad">2</span></td><td>Restore focus rings (all 8 tab stops report <code>outline-style: none</code>), stack the layout under 640px (547px of content in a 390px viewport), lift <code>#9CA3AF</code> body copy off 2.54:1, and give the nav links a 44px hit area instead of the measured 19px.</td></tr>
+</tbody></table></div>
+<p>Overall is the honest weighted read, not the mean. Character at 1 and states at 1 are what hold it at 3: a marketing page whose entire job is to make an impression and convert has no impression and no conversion path. Craft at 4 and a clean desktop render are what keep it off 2.</p>
+<h2>Walkthrough</h2>
+<div class="tw"><table>
+<thead><tr><th>Stage</th><th>Reads as</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>arrive</td><td class="td--status"><span class="pill pill--bad">breaks</span></td><td>Nothing in the first screen names the product category. The largest element by area is a gradient. Cover the logo and the answer to "what is this" is "software".</td></tr>
+<tr><td>promise</td><td class="td--status"><span class="pill pill--bad">breaks</span></td><td>"Seamlessly integrate with your existing workflow", "Built for scale", "Powerful yet simple" (<span class="ref">index.html:25</span>, 35). No claim on the page is checkable, so none can be believed or disbelieved.</td></tr>
+<tr><td>act</td><td class="td--status"><span class="pill pill--bad">breaks</span></td><td>Two hero buttons of near-identical size — measured 178x48 and 182x48 — sit side by side and both point at <code>href="#"</code> (<span class="ref">index.html:27-28</span>). Neither is obviously first, and neither goes anywhere.</td></tr>
+<tr><td>respond</td><td class="td--status"><span class="pill pill--bad">breaks</span></td><td>Filled the email field with a valid address and clicked submit. <code>.signup</code> outerHTML length 195 before and 195 after; body text length 1269 before and 1269 after. The button does not even lose focus visibly, because <code>outline-style</code> reads <code>none</code> while it is focused.</td></tr>
+<tr><td>wait</td><td class="td--status"><span class="pill pill--unk">unverified</span></td><td>No asynchronous path exists on this page to exercise. <code>onsubmit="return false;"</code> (<span class="ref">index.html:109</span>) and the <code>preventDefault</code> at <span class="ref">js/app.js:21</span> mean nothing is ever in flight, so the wait state could not be reached and is not counted as passing.</td></tr>
+<tr><td>succeed</td><td class="td--status"><span class="pill pill--bad">breaks</span></td><td>There is no success state. Submitting a valid address produces no confirmation, no message, and no DOM change. A visitor cannot tell whether they signed up.</td></tr>
+<tr><td>fail</td><td class="td--status"><span class="pill pill--bad">breaks</span></td><td>Submitted <code>not-an-email</code>: <code>input.validity.valid</code> reads <code>false</code>, but there is no in-page error message (body text length unchanged at 1269) and no <code>aria-invalid</code> attribute. Whether the browser's own validation bubble appeared was not captured, so the only claim made here is that the page itself says nothing.</td></tr>
+<tr><td>resolve</td><td class="td--status"><span class="pill pill--bad">breaks</span></td><td>After the action there is no next step and no path back. The footer (<span class="ref">index.html:117</span>) is a copyright line with no links.</td></tr>
+</tbody></table></div>
+<h2>Priority issues</h2>
+<section class="issue issue--bad">
+<h3 class="issue__h"><span class="sev sev--bad">P0</span>The page never says what the product is</h3>
+<p>Seven of eight story stages break, and <code>arrive</code> and <code>promise</code> are why. <code><span class="ref">package.json:5</span></code> describes orbital as "Satellite tasking and imagery delivery for ground teams". <code><span class="ref">dashboard.html:59-89</span></code> is full of the real vocabulary: capture IDs, targets named Rotterdam Port and Suez North Approach, satellites OR-1 through OR-3, area in km², a downlink queue, delivered and failed statuses. <code><span class="ref">js/app.js:1</span></code> even comments "Data arrives from the tasking API". The landing page in front of all of that describes a generic B2B platform. This is not a copy-polish problem; the page is currently advertising a company that does not exist.</p>
+<p><strong>Fix:</strong> <code>/design deslop</code> — rebuild the copy from the product nouns already in the repository, and mark anything not in the repository as <code>[NEEDS: ...]</code> rather than inventing it.</p>
+</section>
+<section class="issue issue--warn">
+<h3 class="issue__h"><span class="sev sev--warn">P1</span>The conversion action is decorative</h3>
+<p>The one thing this page exists to do is capture a signup, and the signup does nothing. Both hero CTAs are <code>href="#"</code>. The email form has no focus ring, no validation message, no pending state and no confirmation, and was observed producing zero DOM change on a valid submit. Between that and the invisible focus on all 8 tab stops, a keyboard user cannot complete the flow and a mouse user cannot tell whether they did.</p>
+<p><strong>Fix:</strong> <code>/design interaction</code> — the nine control states and the five view states, starting with focus and error.</p>
+</section>
+<section class="issue issue--unk">
+<h3 class="issue__h"><span class="sev sev--unk">P2</span>Three jobs, one component</h3>
+<p>The features zone, the "how it works" sequence and the pricing comparison all render as <code>repeat(3, 1fr)</code> of identical cards. A sequence in an even grid destroys the order it exists to convey. A pricing comparison with no broken-out recommendation gives the reader no help choosing, which is the entire job of that zone.</p>
+<p><strong>Fix:</strong> <code>/design relayout</code> after deslop, if the structural work needs to go further than deslop takes it.</p>
+</section>
+<h2>Inspected, not flagged</h2>
+<p>Things a treatment mode should leave alone:</p>
+<ul><li>The spacing scale in <code><span class="ref">tokens.css:30-36</span></code> is coherent and the page applies it consistently. The problem is that everything is 96px, not that the scale is wrong.</li><li>The markup is genuinely clean: semantic <code>nav</code>/<code>header</code>/<code>section</code>/<code>footer</code>, no div soup, no duplicate ids, every in-page anchor resolves, every local asset exists (<code><span class="ref">verify_static.py</span></code>, 20 checks).</li><li><code><span class="ref">js/app.js</span></code> is honest, small, and reads well. It is not the problem.</li><li>The 1120px container and 640px hero paragraph measure are reasonable; the hero paragraph computes to 640px at 18px, roughly 66ch, inside the 60-76ch target.</li><li><code><span class="ref">contrast.py</span> --css</code> confirms all 12 colour tokens are inside the sRGB gamut. The values are safe; the pairings and the wiring are not.</li><li><strong>Unverified:</strong> hover and active appearance of any control (read from source only, not exercised); whether the browser's native validation bubble renders on invalid submit; anything behind <code>fetch('/api/captures')</code> (<span class="ref">js/app.js:5</span>), since no API server exists.</li></ul>
+<h2>Next</h2>
+<p><code>/design deslop</code> — it is the only mode that addresses the P0, and it will pull the P2 structure work with it.</p>
+</main>
+</body>
+</html>

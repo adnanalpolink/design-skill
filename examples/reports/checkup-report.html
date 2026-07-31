@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkup Report — orbital</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme: light dark;
+  --h: 42;
+  --bg:      oklch(0.985 0.004 var(--h));
+  --surface: oklch(1 0 0);
+  --raised:  oklch(0.975 0.006 var(--h));
+  --line:    oklch(0.90 0.008 var(--h));
+  --line-2:  oklch(0.82 0.010 var(--h));
+  --ink:     oklch(0.24 0.012 var(--h));
+  --ink-2:   oklch(0.50 0.012 var(--h));
+  --ink-3:   oklch(0.62 0.010 var(--h));
+  --brand:   oklch(0.55 0.145 var(--h));
+  --ok:      oklch(0.52 0.115 155);
+  --ok-bg:   oklch(0.95 0.035 155);
+  --warn:    oklch(0.55 0.130 68);
+  --warn-bg: oklch(0.95 0.055 78);
+  --bad:     oklch(0.52 0.180 26);
+  --bad-bg:  oklch(0.95 0.040 26);
+  --unk:     oklch(0.55 0.010 var(--h));
+  --unk-bg:  oklch(0.94 0.006 var(--h));
+  --mono: ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans: ui-sans-serif,-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:      oklch(0.17 0.008 var(--h));
+    --surface: oklch(0.20 0.010 var(--h));
+    --raised:  oklch(0.235 0.012 var(--h));
+    --line:    oklch(0.30 0.012 var(--h));
+    --line-2:  oklch(0.38 0.014 var(--h));
+    --ink:     oklch(0.93 0.006 var(--h));
+    --ink-2:   oklch(0.74 0.010 var(--h));
+    --ink-3:   oklch(0.62 0.010 var(--h));
+    --brand:   oklch(0.72 0.115 var(--h));
+    --ok:      oklch(0.74 0.095 155); --ok-bg:  oklch(0.28 0.045 155);
+    --warn:    oklch(0.79 0.105 78);  --warn-bg:oklch(0.30 0.050 68);
+    --bad:     oklch(0.70 0.135 26);  --bad-bg: oklch(0.30 0.060 26);
+    --unk:     oklch(0.70 0.008 var(--h)); --unk-bg: oklch(0.26 0.008 var(--h));
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:clamp(0.95rem,0.92rem+0.15vw,1.0625rem);
+  line-height:1.6; font-variant-numeric:tabular-nums;
+}
+.wrap{max-width:60rem;margin:0 auto;padding:clamp(1.25rem,4vw,3.5rem) clamp(1.1rem,4vw,2.5rem) 6rem}
+
+/* ---- header ---- */
+.head{border-top:3px solid var(--brand);padding-top:1.5rem;margin-bottom:2.75rem}
+.head--bad{border-top-color:var(--bad)}
+.head--warn{border-top-color:var(--warn)}
+.head--ok,.head--good{border-top-color:var(--ok)}
+.stamp{
+  font-family:var(--mono);font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.head h1{
+  font-size:clamp(1.75rem,1.3rem+2.2vw,2.9rem);line-height:1.05;letter-spacing:-0.025em;
+  font-weight:660;margin:0.5rem 0 0;max-width:22ch;
+}
+.scorebox{display:flex;align-items:baseline;gap:0.9rem;flex-wrap:wrap;margin-top:1.6rem}
+.score{font-family:var(--mono);display:flex;align-items:baseline;gap:0.1rem}
+.score__n{font-size:clamp(3rem,2rem+5vw,4.75rem);line-height:0.85;font-weight:600;letter-spacing:-0.04em}
+.score__d{font-size:1.15rem;color:var(--ink-3)}
+.head--bad .score__n{color:var(--bad)}
+.head--warn .score__n{color:var(--warn)}
+.head--ok .score__n,.head--good .score__n{color:var(--ok)}
+.score__label{
+  font-family:var(--mono);font-size:0.8rem;letter-spacing:0.13em;text-transform:uppercase;
+  padding:0.3rem 0.6rem;border:1px solid var(--line-2);border-radius:2px;color:var(--ink-2);
+  align-self:center;
+}
+.meter{flex:1 1 12rem;min-width:8rem;height:3px;background:var(--line);position:relative;align-self:center}
+.meter__fill{position:absolute;inset:0 auto 0 0;background:var(--brand)}
+.head--bad .meter__fill{background:var(--bad)}
+.head--warn .meter__fill{background:var(--warn)}
+.head--ok .meter__fill,.head--good .meter__fill{background:var(--ok)}
+.meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));
+  gap:0 1.75rem;margin:1.9rem 0 0;padding-top:1.1rem;border-top:1px solid var(--line);
+}
+.meta div{padding:0.45rem 0}
+.meta dt{
+  font-family:var(--mono);font-size:0.68rem;letter-spacing:0.11em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 0.15rem;
+}
+.meta dd{margin:0;font-size:0.9rem;color:var(--ink-2)}
+
+/* ---- prose ---- */
+h2{
+  font-size:1.32rem;letter-spacing:-0.012em;font-weight:640;line-height:1.25;
+  margin:3.25rem 0 0.9rem;padding-bottom:0.5rem;border-bottom:1px solid var(--line);
+}
+h3{font-size:1.05rem;font-weight:640;margin:2rem 0 0.6rem;letter-spacing:-0.008em}
+h4{font-size:0.95rem;font-weight:640;margin:1.5rem 0 0.4rem}
+p{margin:0 0 1rem;max-width:68ch}
+ul,ol{margin:0 0 1.15rem;padding-left:1.15rem;max-width:68ch}
+li{margin:0.3rem 0}
+li::marker{color:var(--ink-3)}
+a{color:var(--brand);text-underline-offset:2px}
+strong{font-weight:640;color:var(--ink)}
+code{
+  font-family:var(--mono);font-size:0.86em;background:var(--raised);
+  border:1px solid var(--line);border-radius:2px;padding:0.08em 0.34em;
+}
+.ref{font-family:var(--mono);font-size:0.86em;color:var(--ink-2);white-space:nowrap;
+  border-bottom:1px dotted var(--line-2)}
+pre{
+  background:var(--raised);border:1px solid var(--line);border-left:2px solid var(--line-2);
+  padding:0.9rem 1.1rem;overflow-x:auto;margin:0 0 1.3rem;
+}
+pre code{background:none;border:0;padding:0;font-size:0.83rem;line-height:1.55}
+blockquote{
+  margin:0 0 1.2rem;padding:0.15rem 0 0.15rem 1.1rem;border-left:2px solid var(--brand);
+  color:var(--ink-2);max-width:66ch;
+}
+.rule{border:0;border-top:1px solid var(--line);margin:2.75rem 0}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto;margin:0 0 1.6rem;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:0.885rem}
+thead th{
+  text-align:left;font-family:var(--mono);font-weight:500;font-size:0.68rem;
+  letter-spacing:0.11em;text-transform:uppercase;color:var(--ink-3);
+  padding:0.7rem 0.85rem;border-bottom:1px solid var(--line-2);white-space:nowrap;
+}
+td{padding:0.62rem 0.85rem;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--raised)}
+td:first-child{color:var(--ink);font-weight:520}
+.td--status{white-space:nowrap;width:1%}
+
+/* ---- pills ---- */
+.pill{
+  display:inline-block;font-family:var(--mono);font-size:0.7rem;letter-spacing:0.06em;
+  text-transform:uppercase;padding:0.16rem 0.46rem;border-radius:2px;border:1px solid transparent;
+  min-width:2.1rem;text-align:center;
+}
+.pill--ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.pill--good{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.pill--warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.pill--bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.pill--unk{background:var(--unk-bg);color:var(--unk);border-color:var(--line-2);border-style:dashed}
+.pill--na{background:none;color:var(--ink-3);border-color:var(--line)}
+
+/* ---- issue cards ---- */
+.issue{
+  background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--unk);
+  padding:1.15rem 1.35rem 0.5rem;margin:0 0 1.15rem;
+}
+.issue--bad{border-left-color:var(--bad)}
+.issue--warn{border-left-color:var(--warn)}
+.issue__h{display:flex;align-items:center;gap:0.7rem;margin:0 0 0.7rem;font-size:1.02rem;line-height:1.35}
+.sev{
+  font-family:var(--mono);font-size:0.7rem;letter-spacing:0.09em;padding:0.2rem 0.45rem;
+  border-radius:2px;flex:none;
+}
+.sev--bad{background:var(--bad-bg);color:var(--bad)}
+.sev--warn{background:var(--warn-bg);color:var(--warn)}
+.sev--unk{background:var(--unk-bg);color:var(--unk)}
+.issue p:last-child{margin-bottom:0.9rem}
+.issue .tw{margin-bottom:1rem}
+
+@media print{
+  body{background:#fff}
+  .issue,.tw{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head head--bad">
+<div class="head__top"><span class="stamp">checkup report</span></div>
+<h1>Checkup Report — orbital</h1>
+<div class="scorebox">
+<div class="score"><span class="score__n">3</span><span class="score__d">/10</span></div>
+<div class="score__label">UNSAFE TO SHIP</div>
+<div class="meter"><div class="meter__fill" style="width:30%"></div></div>
+</div>
+<dl class="meta">
+<div><dt>Target</dt><dd><span class="ref">index.html</span> (plus <span class="ref">css/tokens.css</span> and <span class="ref">css/app.css</span>, which it owns and shares with <span class="ref">dashboard.html</span>)</dd></div>
+<div><dt>Files read</dt><dd>6 — <span class="ref">index.html</span>, <span class="ref">css/tokens.css</span>, <span class="ref">css/app.css</span>, <span class="ref">js/app.js</span>, <span class="ref">package.json</span>, <span class="ref">dashboard.html</span></dd></div>
+<div><dt>Verified by</dt><dd>rendered in a real browser (Playwright, Chromium) against a python http.server bound to port 4183, root confirmed by a sentinel file fetched over HTTP; plus <code><span class="ref">contrast.py</span></code> and <code><span class="ref">verify_static.py</span></code> from the skill's scripts directory</dd></div>
+</dl>
+</header>
+<h2>TL;DR</h2>
+<p>Four criticals, and they are not cosmetic: the focus ring is removed globally with no replacement, the page overflows its viewport by 157px at 390px wide, the body-support text sits at 2.54:1 against white, and the token file is decorative — <code>--primary</code> is referenced zero times while <code>#6366F1</code> is pasted raw three times. Fix the token layer first, because every colour repair after it is otherwise N separate edits. Nothing here is safe to keep building on until focus and overflow are back.</p>
+<h2>Vitals</h2>
+<div class="tw"><table>
+<thead><tr><th>Vital</th><th>Status</th><th>Observed</th></tr></thead>
+<tbody>
+<tr><td>Contrast</td><td class="td--status"><span class="pill pill--bad">critical</span></td><td>Section subheads and card body <code>#9CA3AF</code> on <code>#FFFFFF</code> = <strong>2.54:1, needs 4.5:1</strong> (<span class="ref">app.css:107</span>, <span class="ref">app.css:127</span>, <span class="ref">app.css:148</span>, <span class="ref">app.css:156</span>). Hero paragraph white at 0.9 opacity over the hero gradient computes to <strong>3.95:1 at the indigo end, 3.49:1 at the violet end, needs 4.5:1</strong> (<span class="ref">app.css:74</span> over <span class="ref">app.css:46</span>). Gradient headline word "powerful" computes <strong>2.91:1 (<code>#FDE68A</code>) and 1.91:1 (<code>#FCA5A5</code>) against the gradient midpoint <code>#7E76F4</code>, needs 3:1 at 48px</strong> (<span class="ref">app.css:68-73</span>, <span class="ref">index.html:24</span>). White on the primary button <code>#6366F1</code> = <strong>4.47:1, needs 4.5:1</strong> (<span class="ref">app.css:93</span>).</td></tr>
+<tr><td>Focus visibility</td><td class="td--status"><span class="pill pill--bad">critical</span></td><td><code>outline: none</code> on <code>a, button, input, select, textarea</code> with no replacement rule anywhere (<span class="ref">app.css:13-19</span>). Grep for <code>:focus-visible</code> across all files returns nothing. Focused the hero button in the browser and read back <code>outline-style: none</code>, <code>box-shadow: none</code> — the ring is genuinely invisible, not just absent from source.</td></tr>
+<tr><td>Touch targets</td><td class="td--status"><span class="pill pill--bad">critical</span></td><td>Nav links measured <strong>52x19, 80x19, 42x19, 67x19 px; minimum is 44x44</strong> (<span class="ref">index.html:15-18</span>, styled <span class="ref">app.css:36-41</span> — font-size only, no padding). Buttons measure 48px tall and pass.</td></tr>
+<tr><td>Responsive integrity</td><td class="td--status"><span class="pill pill--bad">critical</span></td><td>At a 390px viewport the document <code>scrollWidth</code> measures <strong>547px against a 390px viewport — 157px of horizontal overflow</strong>. <code>.features</code> computes to <code>159.4px 164.0px 151.4px</code>, still three columns, because <code>grid-template-columns: repeat(3, 1fr)</code> has no breakpoint (<span class="ref">app.css:113-117</span>). There is no <code>@media</code> rule in any file in the project.</td></tr>
+<tr><td>Type hierarchy</td><td class="td--status"><span class="pill pill--warn">warning</span></td><td><code>h2</code> and <code>h3</code> both compute to <strong>20px — a 1.00 ratio, minimum is 1.3</strong> (<span class="ref">app.css:100</span> and <span class="ref">app.css:105</span>, sourced from <span class="ref">tokens.css:24</span> <code>--text-2xl: 20px</code> and <span class="ref">tokens.css:23</span> <code>--text-xl: 20px</code>, which are the same value under two names). Body 16px to h2 20px is <strong>1.25, still under 1.3</strong>. Signup input is <strong>14px, minimum is 16px</strong> or mobile Safari zooms the page on focus (<span class="ref">app.css:141</span>).</td></tr>
+<tr><td>Color system</td><td class="td--status"><span class="pill pill--bad">critical</span></td><td><strong>17 distinct hex literals and 3 distinct rgba literals</strong> across <span class="ref">app.css</span>, <span class="ref">index.html</span>, <span class="ref">dashboard.html</span>. The token layer exists but is not consumed: <code>var(--primary)</code> <strong>0 references</strong> against <code>#6366F1</code> <strong>3 raw</strong>; <code>var(--gray-400)</code> <strong>0</strong> against <code>#9CA3AF</code> <strong>8 raw</strong>; <code>var(--gray-200)</code> <strong>0</strong> against <code>#E5E7EB</code> <strong>9 raw</strong>; <code>var(--gray-900)</code> <strong>0</strong> against <code>#111827</code> <strong>6 raw</strong>. <code><span class="ref">contrast.py</span> --css <span class="ref">css/tokens.css</span></code> reports 12 colour tokens, <strong>0 out of gamut</strong>, so the values themselves are fine — the wiring is not.</td></tr>
+<tr><td>Control states</td><td class="td--status"><span class="pill pill--bad">critical</span></td><td>The primary conversion control (<span class="ref">index.html:109-112</span>) has no focus ring (see above), no disabled, no loading, no error, and no success state. <code>onsubmit="return false;"</code> means pressing "Get started" produces no observable change at all. <code>.btn--primary</code> has a hover (<span class="ref">app.css:94</span>); <code>.btn--ghost</code> has none (<span class="ref">app.css:95</span>), so one of the two hero buttons is inert on hover. <code>transition</code> computes to <code>all</code> with no duration, so every state change is instantaneous.</td></tr>
+<tr><td>View states</td><td class="td--status"><span class="pill pill--na">n/a</span></td><td><span class="ref">index.html</span> has no data-driven region. The captures table that needs empty/loading/error lives in <span class="ref">dashboard.html:57</span> and <span class="ref">js/app.js:4-17</span>, outside this target.</td></tr>
+<tr><td>Motion</td><td class="td--status"><span class="pill pill--warn">warning</span></td><td>Nothing on <span class="ref">index.html</span> animates and no layout property is animated, so there is no violation on this page. But the stylesheet it loads ships <code>@keyframes spin</code> with <strong>no <code>prefers-reduced-motion</code> guard</strong> (<span class="ref">app.css:212-213</span>); <code><span class="ref">verify_static.py</span></code> flags it. <span class="ref">index.html</span> is clean by omission, not by design.</td></tr>
+<tr><td>Dark mode</td><td class="td--status"><span class="pill pill--na">n/a</span></td><td>Not implemented. No <code>prefers-color-scheme</code> rule exists in any file.</td></tr>
+</tbody></table></div>
+<p>Statuses scored: 4 critical (0 each), 2 warning (0.5 each), 2 n/a (1 each), 0 healthy. Total 3.0, rounded down to <strong>3/10</strong>. Two or more criticals forces UNSAFE TO SHIP regardless of the number.</p>
+<p>What a 7 would look like: token layer actually consumed, focus rings restored, no horizontal overflow at 390px, and body-support text at or above 4.5:1. Type and motion could stay as warnings and the score would still reach 7.</p>
+<h2>Priority issues</h2>
+<p>Ordered by dependency first, then severity. The dead token layer is not the most severe finding, but it comes first because the contrast repair below is one edit if tokens are live and roughly twenty if they are not.</p>
+<section class="issue issue--bad">
+<h3 class="issue__h"><span class="sev sev--bad">P0</span>The token file looks like a system and is not one</h3>
+<p><code><span class="ref">tokens.css</span></code> declares 12 colour tokens; <code><span class="ref">app.css</span></code> consumes almost none of them. <code>--primary</code> has zero <code>var()</code> references while <code>#6366F1</code> is pasted raw at <span class="ref">app.css:42</span>, <span class="ref">app.css:93</span> and <span class="ref">app.css:120</span>. <code>--gray-400</code> has zero references while <code>#9CA3AF</code> appears eight times. Anyone changing the brand colour by editing <code><span class="ref">tokens.css</span></code> will change nothing visible and will believe they did. Every colour fix below multiplies by the number of raw literals until this is repaired.</p>
+<p><strong>Fix:</strong> <code>/design tokenize</code> — migrate the raw literals onto the existing tokens before touching any colour value.</p>
+</section>
+<section class="issue issue--warn">
+<h3 class="issue__h"><span class="sev sev--warn">P1</span>Keyboard users cannot see where they are</h3>
+<p><code><span class="ref">app.css:13-19</span></code> removes the outline from every interactive element on the site and never replaces it. Confirmed in the browser: focusing the hero CTA leaves <code>outline-style: none</code> and <code>box-shadow: none</code>. There are 8 focusable elements on <span class="ref">index.html</span> and the focus position is invisible on all of them. A keyboard or switch user cannot operate this page. Compounding it, the nav links measure 19px tall against a 44px minimum, so the same elements are also the hardest to hit with a thumb.</p>
+<p><strong>Fix:</strong> <code>/design interaction</code> — add a <code>:focus-visible</code> ring and give the nav links real padding.</p>
+</section>
+<section class="issue issue--unk">
+<h3 class="issue__h"><span class="sev sev--unk">P2</span>The page does not fit a phone</h3>
+<p>At 390px the document measures 547px wide, so 157px of the page is off-screen and the reader has to pan horizontally through every section. The cause is a single unconditional <code>repeat(3, 1fr)</code> at <span class="ref">app.css:113</span> with no <code>@media</code> anywhere in the project. Card content compresses to 151-164px columns rather than stacking.</p>
+<p><strong>Fix:</strong> <code>/design responsive</code> — recompose the grid rather than shrinking it.</p>
+</section>
+<section class="issue issue--unk">
+<h3 class="issue__h"><span class="sev sev--unk">P3</span>Support text is unreadable and the primary button misses by a hair</h3>
+<p><code>#9CA3AF</code> on white is 2.54:1 and it carries every section subhead, every card description, the input placeholder and the footer — roughly half the words on the page. Needs 4.5:1. The hero paragraph computes to 3.95:1 at best against its own background, and the gradient word in the headline falls to 1.91:1 against the middle of the hero gradient where 3:1 is the floor for 48px type. White on <code>#6366F1</code> at 4.47:1 misses the 4.5:1 threshold by 0.03.</p>
+<p><strong>Fix:</strong> <code>/design recolor</code> — after tokenize, so it is one edit per token.</p>
+</section>
+<h2>Inspected, not flagged</h2>
+<ul><li><code><span class="ref">contrast.py</span> --css <span class="ref">css/tokens.css</span></code>: 12 colour tokens, <strong>0 out of gamut</strong>. The palette is sRGB-safe; the problem is which pairs it is used in, not the values.</li><li><code><span class="ref">verify_static.py</span> .</code>: 20 checks, 4 failing. Nothing dangling — braces balance, every <code>var()</code> resolves, every local asset exists, every in-page anchor resolves, every JS id lookup resolves, no duplicate ids. The four failures are the placeholder-as-label pair, the focus ring, and the unguarded animation, all already counted above.</li><li>Body text <code>#374151</code> on white measures 10.31:1 and nav links <code>#6B7280</code> on white measure 4.83:1. Both pass.</li><li>The dashboard's status chips <code>#16A34A</code> / <code>#DC2626</code> are a <strong>deuteranopia risk — separability distance 0.109, marginal</strong> per <code><span class="ref">contrast.py</span> --cvd</code>. Not counted against <span class="ref">index.html</span> because they do not appear on it, but they will bite on <span class="ref">dashboard.html</span>.</li><li><strong>Unverified:</strong> hover and active appearance of <code>.btn--ghost</code> and the nav links were not exercised in the browser; read from source only. Print styles, screen readers, and any state behind <code><span class="ref">js/app.js</span></code>'s <code>fetch('/api/captures')</code> were not reachable — there is no API server.</li></ul>
+<h2>Next</h2>
+<p><code>/design tokenize</code> to make the token layer real, then <code>/design recolor</code> and <code>/design responsive</code>. Run <code>/design smell</code> alongside: the vitals above say the page is broken, not that it is anonymous, and it is also anonymous.</p>
+</main>
+</body>
+</html>

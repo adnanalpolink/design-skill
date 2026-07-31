@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>orbital, satellite tasking and imagery delivery for ground teams</title>
+<meta name="description" content="Name a target, draw a bounding box, and follow the capture through tasking, downlink and delivery.">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <a class="nav__logo" href="index.html">orbital <span class="nav__ver">v0.3.1</span></a>
+  <ul class="nav__links">
+    <li><a href="#pipeline">Pipeline</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#request">Request a capture</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+<!-- Work pattern: lead. One focal object (the capture table) against a reading
+     edge on the left. The field is flat, not a gradient, because the capture
+     record is the subject and a gradient behind it would compete with it. -->
+<header class="hero">
+  <div class="container hero__grid">
+    <div class="hero__lede">
+      <p class="eyebrow">Satellite tasking and imagery delivery</p>
+      <h1>Name a place on Earth. Follow the capture until it is on the ground.</h1>
+      <p class="hero__sub">
+        orbital takes a target name and a bounding box, turns it into a tasking
+        request, and tracks that request through capture and downlink until the
+        imagery reaches your ground team.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#request">Request a capture</a>
+        <a class="btn btn--quiet" href="dashboard.html">Open the dashboard</a>
+      </div>
+    </div>
+
+    <figure class="capture">
+      <figcaption class="capture__cap">
+        <span>Captures</span>
+        <span>Last four</span>
+      </figcaption>
+      <div class="capture__scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Capture</th>
+            <th>Target</th>
+            <th>Satellite</th>
+            <th class="num ar">Area km2</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">CAP-4471</td>
+            <td>Rotterdam Port</td>
+            <td class="num">OR-3</td>
+            <td class="num ar">1,420</td>
+            <td><span class="chip chip--ok">Delivered</span></td>
+          </tr>
+          <tr>
+            <td class="num">CAP-4470</td>
+            <td>Suez North Approach</td>
+            <td class="num">OR-1</td>
+            <td class="num ar">880</td>
+            <td><span class="chip chip--ok">Delivered</span></td>
+          </tr>
+          <tr>
+            <td class="num">CAP-4469</td>
+            <td>Valparaiso</td>
+            <td class="num">OR-3</td>
+            <td class="num ar">96</td>
+            <td><span class="chip chip--failed">Failed</span></td>
+          </tr>
+          <tr>
+            <td class="num">CAP-4468</td>
+            <td>Gdansk Shipyard</td>
+            <td class="num">OR-2</td>
+            <td class="num ar">12,040</td>
+            <td><span class="chip chip--ok">Delivered</span></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <!-- These four rows are the sample data already shipped in dashboard.html:59-89.
+           They are not live and are not a customer's captures.
+           [NEEDS: a real, cleared capture set to show here, or a live read of /api/captures] -->
+      <p class="capture__note">The same four rows the Captures view opens with. Static sample, not live.</p>
+    </figure>
+  </div>
+</header>
+
+<!-- Work pattern: sequence. The order is the meaning, so it runs along one rail
+     with the step numbers visible before anything is read. Step 03 is the only
+     step in the product that has a queue and a failure count behind it, so it
+     gets the room rather than every step getting an equal quarter. -->
+<section class="section section--peak" id="pipeline">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">What happens after you submit</p>
+      <h2>One request, four hand-offs, and a queue in the middle</h2>
+      <p class="section__lede">
+        Every capture in the dashboard has been through these four states. The
+        third one is worth understanding before you buy.
+      </p>
+    </div>
+
+    <ol class="rail rail--h">
+      <li class="rail__step">
+        <span class="rail__n num">01</span>
+        <h3>Task</h3>
+        <p>
+          Give the target a name and a bounding box. Those are the only two
+          fields on the tasking request form.
+        </p>
+      </li>
+
+      <li class="rail__step">
+        <span class="rail__n num">02</span>
+        <h3>Capture</h3>
+        <p>
+          The request is assigned to a satellite. OR-1, OR-2 and OR-3 all appear
+          in current captures. It gets a capture id you can follow.
+        </p>
+      </li>
+
+      <li class="rail__step rail__step--peak">
+        <span class="rail__n num">03</span>
+        <h3>Downlink</h3>
+        <p>
+          This is where a capture waits, and where it can still fail. The
+          overview tracks the downlink queue and the failure count as two
+          separate numbers, side by side, because they are two different
+          problems.
+        </p>
+        <div class="rail__facts">
+          <span class="rail__fact">
+            <b>17</b>
+            <span>in the downlink queue</span>
+          </span>
+          <span class="rail__fact">
+            <b>3</b>
+            <span>failed</span>
+          </span>
+          <span class="rail__fact">
+            <b>1043</b>
+            <span>captures today</span>
+          </span>
+        </div>
+        <!-- The three numbers above are the values the Overview screen currently
+             shows (dashboard.html:27-41). They are a snapshot of the sample
+             dashboard, not a claim about typical throughput.
+             [NEEDS: typical time a capture spends in the downlink queue]
+             [NEEDS: the actual failure rate over a real window] -->
+        <p class="fineprint">Snapshot from the Overview screen, not a typical day.</p>
+      </li>
+
+      <li class="rail__step">
+        <span class="rail__n num">04</span>
+        <h3>Deliver</h3>
+        <p>
+          The capture lands as Delivered or Failed. A ground team can see which
+          from the list without opening anything.
+        </p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Work pattern: comparison. Parallel rows so the differences land on the same
+     line, and one column broken out instead of three identical cards. -->
+<section class="section section--tint" id="plans">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Plans</p>
+      <h2>Same pipeline, three volumes</h2>
+      <p class="section__lede">
+        The tasking form, the satellites and the delivery path are identical on
+        every plan. What changes is how much you can task.
+      </p>
+    </div>
+
+    <div class="plans__scroll">
+      <table class="plans">
+        <thead>
+          <tr>
+            <th><span class="sr-only">Plan</span></th>
+            <th>
+              <span class="plans__name">Starter</span>
+              <span class="plans__price">$29 <small>/ month</small></span>
+            </th>
+            <!-- [NEEDS: confirmation that Growth is the tier orbital actually
+                 recommends. The comparison pattern requires a deliberate
+                 winner, but nothing in the repository says which tier it is. -->
+            <th class="is-pick">
+              <span class="plans__flag">Recommended</span>
+              <span class="plans__name">Growth</span>
+              <span class="plans__price">$99 <small>/ month</small></span>
+            </th>
+            <th>
+              <span class="plans__name">Enterprise</span>
+              <span class="plans__price">Custom</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Captures per month</th>
+            <td><span class="needs">[NEEDS: Starter capture allowance]</span></td>
+            <td class="is-pick"><span class="needs">[NEEDS: Growth capture allowance]</span></td>
+            <td><span class="needs">[NEEDS: Enterprise capture allowance]</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Largest area per capture</th>
+            <td><span class="needs">[NEEDS: km2 ceiling]</span></td>
+            <td class="is-pick"><span class="needs">[NEEDS: km2 ceiling]</span></td>
+            <td><span class="needs">[NEEDS: km2 ceiling]</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Satellites you can task</th>
+            <td><span class="needs">[NEEDS: which of OR-1 / OR-2 / OR-3]</span></td>
+            <td class="is-pick"><span class="needs">[NEEDS: which of OR-1 / OR-2 / OR-3]</span></td>
+            <td><span class="needs">[NEEDS: which of OR-1 / OR-2 / OR-3]</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Downlink priority</th>
+            <td><span class="needs">[NEEDS: does queue position differ by plan]</span></td>
+            <td class="is-pick"><span class="needs">[NEEDS: does queue position differ by plan]</span></td>
+            <td><span class="needs">[NEEDS: does queue position differ by plan]</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Work pattern: lead. Deliberately the shortest section on the page. It is
+     punctuation after the two long ones, not another full block. -->
+<section class="section section--quiet" id="request">
+  <div class="container">
+    <h2>Request a capture</h2>
+    <p class="section__lede">
+      Tell us the target and which ground team receives the imagery.
+    </p>
+    <form class="request" onsubmit="return false;">
+      <div class="field">
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@groundteam.org">
+      </div>
+      <button class="btn btn--primary" type="submit">Request access</button>
+    </form>
+    <!-- This form still posts nothing. Its focus, error, pending and success
+         states are `/design interaction` work and were deliberately not faked
+         here. -->
+    <p class="fineprint">
+      <span class="needs">[NEEDS: what happens after you submit, and how long a reply takes]</span>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__row">
+    <p>orbital v0.3.1, satellite tasking and imagery delivery for ground teams.</p>
+    <nav aria-label="Footer">
+      <a href="#pipeline">Pipeline</a>
+      <a href="#plans">Plans</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <p>&copy; 2026 orbital</p>
+  </div>
+</footer>
+
+</body>
+</html>

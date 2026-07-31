@@ -1,0 +1,87 @@
+/* orbital — design tokens
+ *
+ * Commitment level: STATEMENT. One hue owns the brand moments, neutrals do the rest.
+ * Hue: 62 (ochre / burnt amber). Earned, not picked:
+ *   - orbital ships optical captures of ground targets. Every target in the product's
+ *     own data is a port or a shipyard (dashboard.html:59-89) — sediment, quay, dock.
+ *     The ochre is the ground, and the near-black field below is the night side.
+ *   - It is also a deliberate break from the indigo/violet that the previous palette
+ *     defaulted to, which is the category default for B2B SaaS.
+ * Authored in OKLCH. Chroma is tapered at both lightness extremes so nothing clips.
+ * Neutrals carry a trace of hue 62 (chroma 0.004-0.014) so they sit with the brand.
+ *
+ * Every pair below was computed with scripts/contrast.py before it was used.
+ */
+
+:root {
+  /* ---- brand -------------------------------------------------------- */
+  --brand:          oklch(0.55 0.12 62);   /* #A25F12 · 4.88:1 with --text-inverse */
+  --brand-hover:    oklch(0.48 0.11 62);   /* #884D01 · 6.56:1 with --text-inverse */
+  --brand-active:   oklch(0.42 0.09 62);   /* chroma tapered at low L; 0.10 clipped out of gamut */
+  --brand-on-field: oklch(0.80 0.12 62);   /* #F5AC69 · 9.46:1 on --field */
+  --brand-subtle:   oklch(0.96 0.014 62);  /* tinted surface, never text */
+
+  /* ---- neutral field ------------------------------------------------ */
+  --field:          oklch(0.20 0.014 62);  /* #1B1510 · the hero field, flat, not a gradient */
+  --field-raised:   oklch(0.26 0.014 62);
+
+  /* ---- neutral page ------------------------------------------------- */
+  --page:           oklch(0.99 0.004 62);  /* #FEFBF9 */
+  --surface:        oklch(0.965 0.008 62);
+  --border:         oklch(0.88 0.010 62);  /* dividers only, 1.40:1 — not a control edge */
+  --border-strong:  oklch(0.62 0.012 62);  /* control boundaries · 3.55:1 on --page, needs 3:1 */
+
+  /* ---- text --------------------------------------------------------- */
+  --text:           oklch(0.26 0.012 62);  /* 15.12:1 on --page */
+  --text-body:      oklch(0.42 0.012 62);  /*  8.24:1 on --page */
+  --text-muted:     oklch(0.50 0.014 62);  /*  5.84:1 on --page — the old #9CA3AF was 2.54:1 */
+  --text-inverse:   oklch(0.99 0.004 62);  /* 17.61:1 on --field */
+  --text-on-field:  oklch(0.78 0.012 62);  /*  9.04:1 on --field */
+
+  /* ---- state -------------------------------------------------------- */
+  /* Green/red collapse under protanopia at equal lightness. contrast.py --cvd puts
+   * these two FILLS at 0.644 separation under protanopia because one is a pale tint
+   * and the other is a solid dark fill. Both also carry a word, never colour alone. */
+  --ok-fill:        oklch(0.955 0.022 155);
+  --ok-text:        oklch(0.40 0.09 155);  /* 7.79:1 on --ok-fill */
+  --danger-fill:    oklch(0.50 0.18 27);   /* #B32322 */
+  --danger-text:    oklch(0.99 0.004 62);  /* 6.40:1 on --danger-fill */
+
+  --focus:          var(--brand);          /* 4.88:1 on --page, needs 3:1 */
+  --focus-on-field: var(--brand-on-field); /* 9.46:1 on --field, needs 3:1 */
+
+  /* ---- type --------------------------------------------------------- */
+  --font-ui:   system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* A second family with a real job: capture ids, satellite ids, areas, prices.
+   * System mono, so it always resolves — no webfont to fail to load. */
+  --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, "Liberation Mono", monospace;
+
+  /* Scale ratio ~1.33. Adjacent steps: 16→21 = 1.31, 21→28 = 1.33, 28→38 = 1.36.
+   * The old --text-xl and --text-2xl were both 20px, a 1.00 step. */
+  --text-xs:    13px;
+  --text-sm:    14px;
+  --text-base:  16px;
+  --text-lead:  19px;
+  --text-h3:    21px;
+  --text-h2:    28px;
+  --text-h1:    clamp(38px, 5vw, 60px);
+  --text-num:   40px;
+
+  /* ---- spacing: 1-4-9 ------------------------------------------------ */
+  --sp-1: 4px;    /* inside a component */
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;   /* between components */
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sec-1: 36px;  /* between sections, and its multiples */
+  --sec-2: 72px;
+  --sec-3: 108px;
+  --sec-4: 144px;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+
+  /* One elevation, spent deliberately. Two elements on the whole site are raised. */
+  --raised: 0 1px 2px oklch(0.20 0.014 62 / 0.06), 0 8px 24px oklch(0.20 0.014 62 / 0.10);
+}
